@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiénes Somos - We are strings</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .barra-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .logotipo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            color: #6c5ce7;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .icono-guitarra {
+            width: 32px;
+            height: auto;
+        }
+
+        .contenedor-quienes-somos {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            flex: 1;
+        }
+
+        .seccion-titulo {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .seccion-titulo h1 {
+            font-size: 42px;
+            color: #5f4bb6;
+            margin-bottom: 15px;
+        }
+
+        .seccion-titulo p {
+            font-size: 16px;
+            color: #666666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .grid-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .tarjeta-info {
+            background-color: #f9f9fb;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .tarjeta-info h3 {
+            font-size: 22px;
+            color: #5f4bb6;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta-info p {
+            font-size: 14px;
+            color: #555555;
+            line-height: 1.6;
+        }
+
+        .mision-vision {
+            display: flex;
+            background-color: #f0edff;
+            border-radius: 12px;
+            padding: 40px;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .columna-mv {
+            flex: 1;
+        }
+
+        .columna-mv h3 {
+            font-size: 20px;
+            color: #5f4bb6;
+            margin-bottom: 10px;
+        }
+
+        .columna-mv p {
+            font-size: 14px;
+            color: #555555;
+            line-height: 1.6;
+        }
+
+        .seccion-encuesta {
+            background-color: #f9f9fb;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .seccion-encuesta h2 {
+            font-size: 26px;
+            color: #5f4bb6;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .seccion-encuesta > p {
+            text-align: center;
+            color: #666666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .grupo-campo {
+            margin-bottom: 20px;
+        }
+
+        .grupo-campo > label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #444444;
+            font-size: 14px;
+        }
+
+        .grupo-campo input[type="text"],
+        .grupo-campo textarea,
+        .grupo-campo select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .grupo-campo textarea {
+            resize: vertical;
+            height: 90px;
+        }
+
+        .opciones-radio {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: #555;
+            flex-wrap: wrap;
+        }
+
+        .opciones-radio label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .boton-enviar {
+            background-color: #6c5ce7;
+            color: #ffffff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            display: block;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .boton-enviar:hover {
+            background-color: #5a4bcf;
+        }
+
+        .pie-pagina {
+            background-color: #f9f8ff;
+            border-top: 1px solid #e5e7eb;
+            padding: 30px 80px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contenido-pie {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-desarrolladores h4 {
+            color: #5f4bb6;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .lista-desarrolladores {
+            padding-left: 18px;
+            color: #555555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .subtitulo-escuela {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #888888;
+            font-style: italic;
+        }
+
+        .contacto-pie {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .enlace-contacto,
+        .enlace-instagram {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6c5ce7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .enlace-contacto:hover,
+        .enlace-instagram:hover {
+            color: #5f4bb6;
+            text-decoration: underline;
+        }
+
+        .icono-social {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        @media (max-width: 700px) {
+            .barra-navegacion {
+                padding: 20px;
+            }
+
+            .contenedor-quienes-somos {
+                padding: 30px 15px;
+            }
+
+            .seccion-titulo h1 {
+                font-size: 32px;
+            }
+
+            .grid-info {
+                grid-template-columns: 1fr;
+            }
+
+            .mision-vision {
+                flex-direction: column;
+                padding: 25px;
+                gap: 25px;
+            }
+
+            .seccion-encuesta {
+                padding: 25px;
+            }
+
+            .opciones-radio {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .pie-pagina {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="barra-navegacion">
+        <a href="index.php" class="logotipo">
+            <img src="guitarraicon.png" alt="Logo" class="icono-guitarra">
+            <span>We are strings</span>
+        </a>
+    </header>
+
+    <main class="contenedor-quienes-somos">
+
+        <div class="seccion-titulo">
+            <h1>Quiénes Somos</h1>
+            <p>Conoce el corazón de nuestra plataforma, un espacio creado por y para apasionados de la música de cuerda.</p>
+        </div>
+
+        <div class="grid-info">
+            <div class="tarjeta-info">
+                <h3>Nuestra Historia</h3>
+                <p>We are strings nació de la necesidad de unificar a músicos, estudiantes y entusiastas de instrumentos de cuerda. Empezamos como un proyecto enfocado en resolver problemas reales de la comunidad artística y hoy nos consolidamos como un punto de encuentro digital.</p>
+            </div>
+
+            <div class="tarjeta-info">
+                <h3>Nuestra Comunidad</h3>
+                <p>Fomentamos un ambiente colaborativo donde cada miembro puede aprender, compartir técnicas, adquirir herramientas esenciales y conectar con otros talentos locales e internacionales que comparten la misma pasión por la música.</p>
+            </div>
+        </div>
+
+        <div class="mision-vision">
+            <div class="columna-mv">
+                <h3>Nuestra Misión</h3>
+                <p>Brindar las herramientas digitales, educativas y de intercambio necesarias para impulsar el crecimiento y cuidado de los músicos de cuerda en un solo lugar accesible y seguro.</p>
+            </div>
+
+            <div class="columna-mv">
+                <h3>Nuestra Visión</h3>
+                <p>Convertirnos en la comunidad digital de referencia para músicos de cuerda a nivel nacional, expandiendo oportunidades de aprendizaje, comercio justo y colaboración artística.</p>
+            </div>
+        </div>
+
+        <section class="seccion-encuesta">
+            <h2>Encuesta de Recomendación</h2>
+            <p>Tu opinión es muy importante para nosotros. Ayúdanos a mejorar respondiendo brevemente.</p>
+
+            <form action="#" method="POST">
+
+                <div class="grupo-campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Escribe tu nombre"
+                        pattern="[A-Za-zÁÉÍÓÚáéíóúÜüÑñ ]+"
+                        title="Escribe tu nombre usando solamente letras y espacios, sin números ni símbolos."
+                        required
+                    >
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="recomendaria">¿Recomendarías We are strings a otros músicos?</label>
+
+                    <div class="opciones-radio">
+                        <label>
+                            <input type="radio" name="recomendaria" value="si" required>
+                            Sí, totalmente
+                        </label>
+
+                        <label>
+                            <input type="radio" name="recomendaria" value="talvez">
+                            Tal vez
+                        </label>
+
+                        <label>
+                            <input type="radio" name="recomendaria" value="no">
+                            No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="experiencia">¿Cómo calificarías tu experiencia en la plataforma?</label>
+
+                    <select id="experiencia" name="experiencia">
+                        <option value="excelente">Excelente</option>
+                        <option value="buena">Buena</option>
+                        <option value="regular">Regular</option>
+                        <option value="mala">Mala</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="comentarios">Comentarios o sugerencias:</label>
+
+                    <textarea
+                        id="comentarios"
+                        name="comentarios"
+                        placeholder="Escribe tus comentarios usando solamente letras y espacios"
+                        pattern="[A-Za-zÁÉÍÓÚáéíóúÜüÑñ ]*"
+                        title="Escribe solamente letras y espacios, sin números ni símbolos."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="boton-enviar">
+                    Enviar respuestas
+                </button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenido-pie">
+
+            <div class="info-desarrolladores">
+                <h4>Desarrollado por:</h4>
+
+                <ol class="lista-desarrolladores">
+                    <li>Dylan May Cuapanteca</li>
+                    <li>Naydelin Yudiletd Romero Pérez</li>
+                    <li>Jesús Martín Zárate Muñoz</li>
+                </ol>
+
+                <p class="subtitulo-escuela">CBTis No. 3 — We are Strings Somos Cuerdas</p>
+            </div>
+
+            <div class="contacto-pie">
+                <a href="contacto.html" class="enlace-contacto">
+                    ✉️ contacto@wearestrings.com
+                </a>
+
+                <a
+                    href="https://www.instagram.com/wearestrings_?psln=MTg5cHRrMDgzMGFjNA=="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="enlace-instagram"
+                >
+                    <img
+                        src="instagram.png"
+                        alt="Instagram"
+                        class="icono-social"
+                       
+                    >
+                    Instagram
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>

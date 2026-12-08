@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>We are strings - Registrar compra</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f7f7fc;
+      color: #333333;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #ffffff;
+      padding: 12px 40px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #5c469c;
+      text-decoration: none;
+    }
+
+    .logo img {
+      width: 28px;
+      height: auto;
+    }
+
+    .search-bar {
+      background-color: #f0f2f5;
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 20px;
+      width: 35%;
+    }
+
+    .search-bar input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      margin-left: 8px;
+      font-size: 13px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #dcd3ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #5c469c;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px 40px;
+      gap: 30px;
+    }
+
+    .sidebar {
+      width: 200px;
+      flex-shrink: 0;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      color: #666666;
+      text-decoration: none;
+      font-size: 13px;
+      border-radius: 10px;
+      margin-bottom: 4px;
+    }
+
+    .sidebar li.active a, .sidebar li a:hover {
+      background-color: #ece8ff;
+      color: #6c5ce7;
+      font-weight: 600;
+    }
+
+    .main-content {
+      flex: 1;
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 25px 35px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .main-title {
+      font-size: 20px;
+      color: #2d2b55;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    /* Stepper / Pasos */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 550px;
+      margin: 0 auto 30px auto;
+      position: relative;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 1;
+    }
+
+    .step-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+      color: #666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .step.active .step-number {
+      background-color: #6c5ce7;
+      color: #ffffff;
+    }
+
+    .step-text {
+      font-size: 11px;
+      color: #777;
+    }
+
+    .step.active .step-text {
+      color: #6c5ce7;
+      font-weight: 600;
+    }
+
+    .stepper-line {
+      position: absolute;
+      top: 15px;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background-color: #e2e8f0;
+      z-index: 0;
+    }
+
+    /* Formulario en 2 columnas */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      background-color: #fcfcfc;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      border-color: #6c5ce7;
+      background-color: #ffffff;
+    }
+
+    .dropzone {
+      border: 2px dashed #dcd3ff;
+      background-color: #f9f8fe;
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .dropzone-icon {
+      font-size: 32px;
+      color: #6c5ce7;
+      margin-bottom: 8px;
+    }
+
+    .dropzone p {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .dropzone small {
+      font-size: 10px;
+      color: #aaa;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 25px;
+      padding-top: 15px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .btn {
+      padding: 9px 24px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      color: #666;
+    }
+
+    .btn-primary {
+      background-color: #6c5ce7;
+      border: none;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.php" class="logo">
+      <img src="guitarra.png" alt="Logo">
+      <span>We are strings</span>
+    </a>
+
+    <div class="search-bar">
+      🔍 <input type="text" placeholder="Buscar en la comunidad, productos...">
+    </div>
+
+    <div class="header-right">
+      <span>🔔</span>
+      <span>💬</span>
+      <div class="user-avatar">U</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <li><a href="index.php">🏠 Inicio</a></li>
+          <li><a href="#">👤 Mi perfil</a></li>
+          <li><a href="mis_instrumentos.html">🎸 Mis instrumentos</a></li>
+          <li class="active"><a href="registrar-compra.html">🛒 Compras</a></li>
+          <li><a href="#">🏷️ Ventas</a></li>
+          <li><a href="#">📅 Citas</a></li>
+          <li><a href="#">📊 Presupuestos</a></li>
+          <li><a href="#">⚙️ Configuración</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <h2 class="main-title">Registrar compra</h2>
+
+      <!-- Pasos / Stepper -->
+      <div class="stepper">
+        <div class="stepper-line"></div>
+        <div class="step active">
+          <div class="step-number">1</div>
+          <span class="step-text">Datos del producto</span>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <span class="step-text">Pago y compra</span>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <span class="step-text">Confirmación</span>
+        </div>
+      </div>
+
+      <form action="paso2.html" method="GET">
+        <div class="form-grid">
+          <!-- Columna Izquierda: Información básica del producto -->
+          <div>
+            <div class="form-group">
+              <label>Tipo de producto*</label>
+              <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="tipo" checked> Instrumento</label>
+                <label class="radio-option"><input type="radio" name="tipo"> Accesorio</label>
+                <label class="radio-option"><input type="radio" name="tipo"> Otro</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Categoría*</label>
+              <select class="select-control" required>
+                <option value="">Selecciona una categoría</option>
+                <option>Guitarra acústica</option>
+                <option>Guitarra eléctrica</option>
+                <option>Bajo acústico</option>
+                <option>Bajo eléctrico</option>
+                <option>Piano</option>
+                <option>Tololoche</option>
+                <option>Violín</option>
+                <option>Cello</option>
+                <option>Bajoquinto</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Nombre del producto*</label>
+              <input type="text" class="input-control" placeholder="Ej. Fender Stratocaster Player" required>
+            </div>
+
+            <div class="form-group">
+              <label>Descripción</label>
+              <textarea class="textarea-control" rows="3" placeholder="Escribe detalles sobre el estado, modelo o especificaciones..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Estado del producto*</label>
+              <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="estado" checked> Nuevo</label>
+                <label class="radio-option"><input type="radio" name="estado"> Usado</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Fotografía opcional -->
+          <div>
+            <div class="form-group">
+              <label>Fotografía del producto (Opcional)</label>
+              <div class="dropzone">
+                <div class="dropzone-icon">🖼️</div>
+                <p><strong>Seleccionar archivos</strong></p>
+                <small>Máx. 5 imágenes (JPG, PNG)</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="index.php" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary">Siguiente →</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+</body>
+</html>

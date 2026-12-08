@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - We are Strings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fbfbfe;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .barra-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logotipo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            color: #6c5ce7;
+            text-decoration: none;
+        }
+
+        .icono-guitarra {
+            width: 30px;
+        }
+
+        .enlace-usuario {
+            width: 38px;
+            height: 38px;
+            background-color: #f3f0ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid #dbe1ee;
+        }
+
+        .enlace-usuario:hover {
+            background-color: #6c5ce7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+            border-color: #6c5ce7;
+        }
+
+        .enlace-usuario svg {
+            width: 20px;
+            height: 20px;
+            fill: #6c5ce7;
+            transition: fill 0.3s ease;
+        }
+
+        .enlace-usuario:hover svg {
+            fill: #ffffff;
+        }
+
+        .contenedor-principal {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .seccion-izquierda {
+            background-color: #f3f0ff;
+            padding: 40px 20px;
+            border-radius: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 50px;
+            text-align: center;
+            min-height: 450px;
+            gap: 30px;
+        }
+
+        .logo-oficial {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .icono-persona-contenedor {
+            width: 70px;
+            height: 70px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.15);
+        }
+
+        .icono-persona-contenedor svg {
+            width: 38px;
+            height: 38px;
+            fill: #6c5ce7;
+        }
+
+        .tarjeta-derecha {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e6eaf4;
+            width: 450px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .tarjeta-derecha h2 {
+            color: #222222;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-size: 12px;
+            color: #777777;
+            margin-bottom: 25px;
+        }
+        
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #525b78;
+            margin-bottom: 8px;
+        }
+
+        .control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dbe1ee;
+            border-radius: 10px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .control:focus {
+            border-color: #6c5ce7;
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+        }
+
+        .alerta-error {
+            color: #e74c3c;
+            font-size: 11px;
+            margin-top: 5px;
+            display: block;
+            visibility: hidden;
+            min-height: 13px;
+            font-weight: bold;
+        }
+
+        .alerta-error.mostrar {
+            visibility: visible;
+        }
+        
+        .opciones-extra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 20px;
+            color: #666666;
+        }
+
+        .opciones-extra a {
+            color: #6c5ce7;
+            text-decoration: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #6c5ce7;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #5b4cc4;
+        }
+        
+        .link-pie {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666666;
+            text-decoration: none;
+        }
+
+        .link-pie span {
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="barra-navegacion">
+        <a href="index.php" class="logotipo">
+            <img src="guitarraicon.png" alt="Logo" class="icono-guitarra">
+            <span>We are strings</span>
+        </a>
+        <a href="login.html" class="enlace-usuario" title="Iniciar sesión / Registro">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+        </a>
+    </header>
+
+    <main class="contenedor-principal">
+        <section class="seccion-izquierda">
+            <img src="we.jpeg" alt="We are Strings Logo" class="logo-oficial">
+            
+            <div class="icono-persona-contenedor">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </div>
+        </section>
+
+        <section class="tarjeta-derecha">
+            <h2>¡Qué bueno verte!</h2>
+            <p class="subtitulo">Inicia sesión y vuelve a conectar con tu música.</p>
+            
+            <form id="formLogin" action="login.php" method="POST">
+                <div class="campo">
+                    <label>Correo electrónico o usuario</label>
+                    <input class="control" type="email" id="correoLogin" name="correo" placeholder="tu@correo.com" maxlength="30" required>
+                    <span id="errorCorreo" class="alerta-error">⚠️ Ingresa un correo válido (debe incluir "@").</span>
+                </div>
+                
+                <div class="campo">
+                    <label>Contraseña</label>
+                    <input class="control" type="password" id="passLogin" name="contrasena" placeholder="Escribe tu contraseña" minlength="6" maxlength="20" required>
+                    <span id="errorPass" class="alerta-error">⚠️ La contraseña debe tener al menos 6 caracteres.</span>
+                </div>
+
+                <div class="opciones-extra">
+                    <label><input type="checkbox" name="recordar"> Recordar sesión</label>
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button class="btn" type="submit">Iniciar sesión →</button>
+                
+                <a href="registro.html?v=2" class="link-pie">¿No tienes una cuenta? <span>Registrate</span></a>
+            </form>
+        </section>
+    </main>
+    <script>
+        const inputCorreo = document.getElementById('correoLogin');
+        const errorCorreo = document.getElementById('errorCorreo');
+
+        const inputPass = document.getElementById('passLogin');
+        const errorPass = document.getElementById('errorPass');
+
+        inputCorreo.addEventListener('input', function() {
+            if (inputCorreo.value.length > 0 && !inputCorreo.value.includes('@')) {
+                errorCorreo.classList.add('mostrar');
+                inputCorreo.style.borderColor = '#e74c3c';
+            } else {
+                errorCorreo.classList.remove('mostrar');
+                inputCorreo.style.borderColor = '#dbe1ee';
+            }
+        });
+        inputPass.addEventListener('input', function() {
+            if (inputPass.value.length > 0 && inputPass.value.length < 6) {
+                errorPass.classList.add('mostrar');
+                inputPass.style.borderColor = '#e74c3c';
+            } else {
+                errorPass.classList.remove('mostrar');
+                inputPass.style.borderColor = '#dbe1ee';
+            }
+        });
+    </script>
+
+</body>
+</html>

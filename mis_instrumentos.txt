@@ -1,0 +1,1069 @@
+mis_instrumentos
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis instrumentos - We are Strings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fbfbfe;
+            color: #333333;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .header {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: #ffffff;
+            border-bottom: 1px solid #e6eaf4;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #6c5ce7;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .logo img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .top-nav {
+            display: flex;
+            gap: 25px;
+            margin-left: auto;
+            margin-right: 20px;
+        }
+
+        .top-nav a {
+            color: #666666;
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .top-nav a:hover, 
+        .top-nav a.active {
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+
+        .header-tools {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            width: 180px;
+            padding: 7px 14px;
+            border: 1px solid #ccc;
+            border-radius: 18px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search-input:focus {
+            border-color: #6c5ce7;
+            box-shadow: 0 0 6px rgba(108, 92, 231, 0.2);
+        }
+
+        .decoracion-cuerdas {
+            height: 3px;
+            background: linear-gradient(90deg, #6c5ce7 0%, #a29bfe 50%, #6c5ce7 100%);
+            position: relative;
+            z-index: 10;
+        }
+
+        .layout {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sidebar {
+            width: 200px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title {
+            color: #20285b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            margin-bottom: 6px;
+            border-radius: 10px;
+            color: #666666;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a:hover, 
+        .sidebar li.active a {
+            color: #6c5ce7;
+            background: #eeebff;
+            font-weight: bold;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .content {
+            flex: 1;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #6c5ce7;
+            background: #efecff;
+            border-radius: 5px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #6c5ce7;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .intro {
+            color: #74809b;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .step-wrap {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-wrap:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e6eaf4;
+            z-index: 1;
+        }
+
+        .step-wrap.done:not(:last-child)::after, 
+        .step-wrap.current:not(:last-child)::after {
+            background: #a29bfe;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #777777;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .step-wrap.current .step, 
+        .step-wrap.done .step {
+            border-color: #6c5ce7;
+            background: #6c5ce7;
+            color: #ffffff;
+        }
+
+        .step-label {
+            display: block;
+            margin-top: 6px;
+            color: #777777;
+            font-size: 12px;
+        }
+
+        .step-wrap.current .step-label, 
+        .step-wrap.done .step-label {
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+
+        .panel {
+            padding: 30px;
+            background: #ffffff;
+            border: 1px solid #e6eaf4;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            backdrop-filter: blur(5px);
+        }
+
+        .panel-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .panel-heading h2 {
+            color: #20285b;
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .panel-heading p {
+            color: #74809b;
+            font-size: 13px;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .choice-card {
+            padding: 22px;
+            border: 1px solid #e6eaf4;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .choice-card.highlight {
+            background: #fcfbff;
+            border-color: #dcd6ff;
+        }
+
+        .choice-card h3 {
+            color: #20285b;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .choice-card p {
+            color: #74809b;
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #525b78;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dbe1ee;
+            border-radius: 8px;
+            outline: none;
+            color: #333333;
+            background: #ffffff;
+            font-size: 13px;
+        }
+
+        .control:focus, 
+        textarea:focus,
+        select:focus {
+            border-color: #6c5ce7;
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+        }
+
+        textarea.control {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        select.control {
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #525b78;
+            cursor: pointer;
+        }
+
+        .checkbox-option input {
+            width: 16px;
+            height: 16px;
+            accent-color: #6c5ce7;
+            cursor: pointer;
+        }
+
+        .error-message {
+            color: #ff4757;
+            font-size: 11px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .resultado-box {
+            background-color: #f5f2ff;
+            border: 1px solid #dcd6ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .resultado-box h3 {
+            color: #5f4bb6;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .resultado-box p {
+            color: #333333;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 22px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            color: #ffffff;
+            background: #6c5ce7;
+        }
+
+        .btn-primary:hover {
+            background: #5b4cc4;
+        }
+
+        .btn-outline {
+            color: #6c5ce7;
+            background: #ffffff;
+            border: 1px solid #b5aaff;
+        }
+
+        .btn-outline:hover {
+            background: #f5f2ff;
+        }
+
+        .btn-wide {
+            width: 100%;
+        }
+
+        .forgot {
+            display: block;
+            margin-top: 12px;
+            color: #6c5ce7;
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .section-title {
+            color: #20285b;
+            font-size: 18px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .section-help {
+            color: #74809b;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .subsection {
+            padding: 18px;
+            margin-bottom: 18px;
+            border: 1px solid #e6eaf4;
+            border-radius: 10px;
+        }
+
+        .subsection.preset {
+            background: #faf9ff;
+            border-color: #e7e1ff;
+        }
+
+        .subsection h3 {
+            color: #20285b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .pills, 
+        .radio-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .pill-option, 
+        .radio-option {
+            position: relative;
+        }
+
+        .pill-option input, 
+        .radio-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .pill-option label, 
+        .radio-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 40px;
+            padding: 8px;
+            border: 1px solid #dbe1ee;
+            border-radius: 8px;
+            color: #525b78;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .pill-option input:checked + label, 
+        .radio-option input:checked + label {
+            color: #6c5ce7;
+            border-color: #6c5ce7;
+            background: #f5f2ff;
+            font-weight: bold;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 18px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #e6eaf4;
+        }
+
+        .actions-right {
+            display: flex;
+            gap: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .success {
+            padding: 35px;
+            text-align: center;
+        }
+
+        .success-icon {
+            display: grid;
+            place-items: center;
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            color: #ffffff;
+            background: #2ed573;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .success h2 {
+            color: #20285b;
+            margin-bottom: 10px;
+        }
+
+        .success p {
+            color: #74809b;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .cuerdas-derecha {
+            position: fixed;
+            bottom: -20px;
+            right: -20px;
+            width: 450px;
+            height: 450px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.55;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="guitarra.png" alt="Logo We are Strings">
+            <span>We are Strings</span>
+        </a>
+
+        <nav class="top-nav">
+            <a href="index.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+        </nav>
+
+        <div class="header-tools">
+            <input class="search-input" type="search" placeholder="Buscar...">
+        </div>
+    </header>
+
+    <div class="decoracion-cuerdas"></div>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-title">MI ESPACIO</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><span class="nav-icon">🏠</span>Inicio</a></li>
+                    <li><a href="login.html"><span class="nav-icon">👤</span>Mi perfil</a></li>
+                    <li class="active"><a href="mis_instrumentos.html"><span class="nav-icon">🎸</span>Mis instrumentos</a></li>
+                    <li><a href="registrar-compra.html"><span class="nav-icon">🛒</span>Compras</a></li>
+                    <li><a href="#"><span class="nav-icon">🏷️</span>Ventas</a></li>
+                    <li><a href="#"><span class="nav-icon">📅</span>Citas</a></li>
+                    <li><a href="#"><span class="nav-icon">📊</span>Presupuestos</a></li>
+                    <li><a href="#"><span class="nav-icon">⚙️</span>Configuración</a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <main class="content">
+            <span class="eyebrow" id="stepEyebrow">PASO 1</span>
+            <h1>Cuida tu instrumento</h1>
+            <p class="intro">Organiza tu equipo, guarda tus presupuestos y gestiona tu información musical.</p>
+
+            <div class="stepper">
+                <div class="step-wrap current" data-step-indicator="1">
+                    <span class="step">1</span>
+                    <span class="step-label">Cuenta</span>
+                </div>
+                <div class="step-wrap" data-step-indicator="2">
+                    <span class="step">2</span>
+                    <span class="step-label">Perfil musical</span>
+                </div>
+                <div class="step-wrap" data-step-indicator="3">
+                    <span class="step">3</span>
+                    <span class="step-label">Mis instrumentos</span>
+                </div>
+                <div class="step-wrap" data-step-indicator="4">
+                    <span class="step">4</span>
+                    <span class="step-label">Presupuesto</span>
+                </div>
+            </div>
+
+            <section class="panel wizard-panel" data-step="1">
+                <div class="panel-heading">
+                    <h2>¿Ya formas parte de We are Strings?</h2>
+                    <p>Inicia sesión o crea tu cuenta para comenzar</p>
+                </div>
+                <div class="choice-grid">
+                    <form class="choice-card" id="loginForm">
+                        <div>
+                            <h3>Ya tengo una cuenta</h3>
+                            <p>Accede a tu espacio musical y continúa donde lo dejaste.</p>
+                            <div class="field">
+                                <label for="email">Correo electrónico</label>
+                                <input class="control" id="email" type="email" placeholder="usuario@ejemplo.com" required>
+                            </div>
+                            <div class="field">
+                                <label for="password">Contraseña</label>
+                                <input class="control" id="password" type="password" placeholder="Ingresa tu contraseña" required>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary btn-wide" type="submit">Iniciar sesión</button>
+                            <a class="forgot" href="#">¿Olvidaste tu contraseña?</a>
+                        </div>
+                    </form>
+                    <form class="choice-card highlight" id="registerForm">
+                        <div>
+                            <h3>Soy nuevo aquí</h3>
+                            <p>Crea tu perfil y lleva el control de tu equipo musical.</p>
+                            <div class="field">
+                                <label for="reg-name">Nombre completo</label>
+                                <input class="control" id="reg-name" type="text" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="field">
+                                <label for="reg-email">Correo electrónico</label>
+                                <input class="control" id="reg-email" type="email" placeholder="correo@ejemplo.com" required>
+                            </div>
+                            <div class="field">
+                                <label for="reg-password">Contraseña</label>
+                                <input class="control" id="reg-password" type="password" placeholder="Crea tu contraseña" required>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary btn-wide" type="submit">Crear cuenta</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="panel success hidden" id="accountCreatedPanel">
+                <div class="success-icon">✓</div>
+                <h2>¡Cuenta creada con éxito!</h2>
+                <p>Tus datos se han registrado correctamente. Ahora vamos a configurar tu perfil musical.</p>
+                <button class="btn btn-primary" id="goToProfileBtn" type="button">Continuar al perfil musical →</button>
+            </section>
+
+            <section class="panel wizard-panel hidden" data-step="2">
+                <div class="section-title">Tu perfil musical</div>
+                <p class="section-help">Cuéntanos sobre ti para personalizar tu experiencia en la comunidad.</p>
+                
+                <form id="profileForm">
+                    <div class="field">
+                        <label>¿Qué instrumentos tocas?</label>
+                        <div class="pills">
+                            <div class="pill-option">
+                                <input id="guitarra" name="instrumentType" type="radio" value="Guitarra" checked>
+                                <label for="guitarra">🎸 Guitarra</label>
+                            </div>
+                            <div class="pill-option">
+                                <input id="bajo" name="instrumentType" type="radio" value="Bajo">
+                                <label for="bajo">🎸 Bajo</label>
+                            </div>
+                            <div class="pill-option">
+                                <input id="ukelele" name="instrumentType" type="radio" value="Ukelele">
+                                <label for="ukelele">🎵 Ukelele</label>
+                            </div>
+                            <div class="pill-option">
+                                <input id="otro" name="instrumentType" type="radio" value="Otro">
+                                <label for="otro">＋ Otro</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Nivel musical</label>
+                        <div class="radio-grid">
+                            <div class="radio-option">
+                                <input id="principiante" name="level" type="radio" value="Principiante">
+                                <label for="principiante">Principiante</label>
+                            </div>
+                            <div class="radio-option">
+                                <input id="intermedio" name="level" type="radio" value="Intermedio" checked>
+                                <label for="intermedio">Intermedio</label>
+                            </div>
+                            <div class="radio-option">
+                                <input id="avanzado" name="level" type="radio" value="Avanzado">
+                                <label for="avanzado">Avanzado</label>
+                            </div>
+                            <div class="radio-option">
+                                <input id="profesional" name="level" type="radio" value="Profesional">
+                                <label for="profesional">Profesional</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label for="skills">Tus habilidades y experiencia</label>
+                            <textarea class="control" id="skills" placeholder="Cuéntanos qué sabes hacer como músico..."></textarea>
+                        </div>
+                        <div class="field">
+                            <label>¿Te interesa apoyar a otros músicos?</label>
+                            <div class="pills" style="grid-template-columns: 1fr 1fr;">
+                                <div class="pill-option">
+                                    <input id="helpYes" name="help" type="radio" value="Sí" checked>
+                                    <label for="helpYes">Sí</label>
+                                </div>
+                                <div class="pill-option">
+                                    <input id="helpNo" name="help" type="radio" value="No">
+                                    <label for="helpNo">No</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="services">Describe tus servicios (opcional)</label>
+                            <input class="control" id="services" placeholder="Ej. Clases de guitarra, teoría musical...">
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn btn-outline" type="button" data-back="1">← Volver</button>
+                        <button class="btn btn-primary" type="submit">Continuar →</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel wizard-panel hidden" data-step="3">
+                <div class="section-title">Registra tus instrumentos</div>
+                <p class="section-help">Añade tu primer instrumento. Podrás registrar más instrumentos después.</p>
+
+                <form id="instrumentForm">
+                    <div class="subsection">
+                        <h3>Tipo de instrumento</h3>
+                        <div class="pills">
+                            <div class="pill-option">
+                                <input id="electric" name="kind" type="radio" value="Guitarra eléctrica" checked>
+                                <label for="electric">🎸 Guitarra eléctrica</label>
+                            </div>
+                            <div class="pill-option">
+                                <input id="bass" name="kind" type="radio" value="Bajo">
+                                <label for="bass">🎸 Bajo</label>
+                            </div>
+                            <div class="pill-option">
+                                <input id="ukulele2" name="kind" type="radio" value="Ukelele">
+                                <label for="ukulele2">🎵 Ukelele</label>
+                            </div>
+                            <div class="pill-option">
+                                <input id="other2" name="kind" type="radio" value="Otro">
+                                <label for="other2">＋ Otro</label>
+                            </div>
+                        </div>
+
+                        <div class="form-grid" style="margin-top: 15px;">
+                            <div class="field">
+                                <label for="brand">Marca</label>
+                                <input class="control" id="brand" placeholder="Ej. Fender" required>
+                            </div>
+                            <div class="field">
+                                <label for="model">Modelo</label>
+                                <input class="control" id="model" placeholder="Ej. Stratocaster">
+                            </div>
+                            <div class="field">
+                                <label for="year">Año</label>
+                                <input class="control" id="year" type="number" min="1900" max="2100" placeholder="Ej. 2022">
+                            </div>
+                            <div class="field">
+                                <label for="strings">Calibre de cuerdas</label>
+                                <input class="control" id="strings" placeholder="Ej. 0.010 - 0.046">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection preset">
+                        <h3>Presets y cadenas de efectos</h3>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="presetName">Nombre del preset</label>
+                                <input class="control" id="presetName" placeholder="Ej. Clean base">
+                            </div>
+                            <div class="field">
+                                <label for="software">Equipo o software</label>
+                                <input class="control" id="software" placeholder="Ej. Helix, Bias FX, etc.">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn btn-outline" type="button" data-back="2">← Volver</button>
+                        <div class="actions-right">
+                            <button class="btn btn-outline" type="button" id="addInstrument">＋ Añadir otro</button>
+                            <button class="btn btn-primary" type="submit">Continuar a Presupuesto →</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel wizard-panel hidden" data-step="4">
+                <div class="section-title">Calculadora de Presupuesto</div>
+                <p class="section-help">Calcula el costo total de servicio y refacciones con validación automática.</p>
+
+                <form id="presupuestoForm">
+                    <div class="subsection">
+                        <h3>1. Datos y tipo de servicio (Caja de texto y Lista desplegable)</h3>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="nombreInstrumento">Instrumento a presupuestar:</label>
+                                <input class="control" id="nombreInstrumento" type="text" placeholder="Ej. Fender Stratocaster" required>
+                                <div class="error-message" id="errorNombre">El campo no puede estar vacío.</div>
+                            </div>
+                            <div class="field">
+                                <label for="tipoServicio">Tipo de servicio:</label>
+                                <select class="control" id="tipoServicio" required>
+                                    <option value="" disabled selected>Selecciona un servicio</option>
+                                    <option value="150">Ajuste de acción y calibración ($150)</option>
+                                    <option value="300">Cambio completo de cuerdas y limpieza ($300)</option>
+                                    <option value="500">Mantenimiento electrónico y soldadura ($500)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field" style="margin-top: 15px;">
+                            <label>Urgencia del servicio (Radio buttons):</label>
+                            <div class="pills">
+                                <div class="pill-option">
+                                    <input id="urgenciaNormal" name="urgencia" type="radio" value="0" checked>
+                                    <label for="urgenciaNormal">Normal (Sin cargo)</label>
+                                </div>
+                                <div class="pill-option">
+                                    <input id="urgenciaUrgente" name="urgencia" type="radio" value="100">
+                                    <label for="urgenciaUrgente">Exprés (+$100)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>2. Costos adicionales (Cajas de Checkbox)</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-option"><input type="checkbox" name="extra" value="50"> Incluir funda protectora acolchada (+$50)</label>
+                            <label class="checkbox-option"><input type="checkbox" name="extra" value="80"> Afinador digital de bolsillo (+$80)</label>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3>3. Operación matemática de Presupuesto (Entrada numérica)</h3>
+                        <div class="field">
+                            <label for="costoBase">Costo base de refacciones / piezas ($):</label>
+                            <input class="control" id="costoBase" type="number" min="0" placeholder="Ej. 200" required>
+                            <div class="error-message" id="errorCosto">Por favor ingresa una cantidad válida mayor o igual a 0.</div>
+                        </div>
+
+                        <div class="resultado-box">
+                            <h3>Presupuesto Total Calculado:</h3>
+                            <p id="totalResultado">$0.00 MXN</p>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn btn-outline" type="button" data-back="3">← Volver</button>
+                        <button class="btn btn-primary" type="submit" id="btnCalcular">Guardar y terminar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel success hidden" id="successPanel">
+                <div class="success-icon">✓</div>
+                <h2>¡Todo registrado con éxito!</h2>
+                <p>Tus instrumentos y tu presupuesto se han guardado correctamente.</p>
+                <a class="btn btn-primary" href="index.html">Volver al inicio</a>
+            </section>
+        </main>
+    </div>
+
+    <svg class="cuerdas-derecha" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 420 L420 50" stroke="#8c7ae6" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="340" cy="130" r="12" stroke="#8c7ae6" stroke-width="3" fill="#ffffff"/>
+        <circle cx="340" cy="130" r="5" fill="#8c7ae6"/>
+        <path d="M100 420 L420 100" stroke="#a29bfe" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="355" cy="165" r="10" stroke="#a29bfe" stroke-width="2.5" fill="#ffffff"/>
+        <circle cx="355" cy="165" r="4" fill="#a29bfe"/>
+        <path d="M150 420 L420 150" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="370" cy="200" r="8" stroke="#6c5ce7" stroke-width="2" fill="#ffffff"/>
+        <circle cx="370" cy="200" r="3" fill="#6c5ce7"/>
+        <path d="M200 420 L420 200" stroke="#b2bec3" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="382" cy="238" r="6" stroke="#b2bec3" stroke-width="1.5" fill="#ffffff"/>
+        <circle cx="382" cy="238" r="2" fill="#b2bec3"/>
+    </svg>
+
+    <script>
+        const panels = document.querySelectorAll('.wizard-panel');
+        const indicators = document.querySelectorAll('[data-step-indicator]');
+        const eyebrow = document.querySelector('#stepEyebrow');
+        let currentStep = 1;
+
+        function showStep(step) {
+            currentStep = step;
+            panels.forEach(panel => {
+                panel.classList.toggle('hidden', Number(panel.dataset.step) !== step);
+            });
+
+            indicators.forEach(item => {
+                const value = Number(item.dataset.stepIndicator);
+                item.classList.toggle('current', value === step);
+                item.classList.toggle('done', value < step);
+                item.querySelector('.step').textContent = value < step ? '✓' : value;
+            });
+
+            eyebrow.textContent = `PASO ${step}`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelector('#loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showStep(2);
+        });
+
+        document.querySelector('#registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.querySelector('.wizard-panel[data-step="1"]').classList.add('hidden');
+            document.querySelector('#accountCreatedPanel').classList.remove('hidden');
+        });
+
+        document.querySelector('#goToProfileBtn').addEventListener('click', () => {
+            document.querySelector('#accountCreatedPanel').classList.add('hidden');
+            showStep(2);
+        });
+
+        document.querySelector('#profileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showStep(3);
+        });
+
+        document.querySelector('#instrumentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showStep(4);
+        });
+
+        const inputNombre = document.getElementById('nombreInstrumento');
+        const selectServicio = document.getElementById('tipoServicio');
+        const inputCostoBase = document.getElementById('costoBase');
+        const errorNombre = document.getElementById('errorNombre');
+        const errorCosto = document.getElementById('errorCosto');
+        const totalResultado = document.getElementById('totalResultado');
+
+        function calcularTotal() {
+            let costoBaseVal = parseFloat(inputCostoBase.value) || 0;
+            let servicioVal = parseFloat(selectServicio.value) || 0;
+            
+            let urgenciaVal = 0;
+            const radiosUrgencia = document.getElementsByName('urgencia');
+            for(let r of radiosUrgencia) {
+                if(r.checked) {
+                    urgenciaVal = parseFloat(r.value);
+                }
+            }
+
+            let extrasVal = 0;
+            const checkboxesExtras = document.querySelectorAll('input[name="extra"]:checked');
+            checkboxesExtras.forEach(cb => {
+                extrasVal += parseFloat(cb.value);
+            });
+
+            let total = costoBaseVal + servicioVal + urgenciaVal + extrasVal;
+            totalResultado.textContent = "$" + total.toFixed(2) + " MXN";
+        }
+
+        inputCostoBase.addEventListener('input', calcularTotal);
+        selectServicio.addEventListener('change', calcularTotal);
+        document.querySelectorAll('input[name="urgencia"]').forEach(radio => radio.addEventListener('change', calcularTotal));
+        document.querySelectorAll('input[name="extra"]').forEach(cb => cb.addEventListener('change', calcularTotal));
+
+        document.querySelector('#presupuestoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            let esValido = true;
+
+            if(inputNombre.value.trim() === "") {
+                errorNombre.style.display = "block";
+                inputNombre.style.borderColor = "#ff4757";
+                esValido = false;
+            } else {
+                errorNombre.style.display = "none";
+                inputNombre.style.borderColor = "#dbe1ee";
+            }
+
+            let costoNum = parseFloat(inputCostoBase.value);
+            if(isNaN(costoNum) || costoNum < 0) {
+                errorCosto.style.display = "block";
+                inputCostoBase.style.borderColor = "#ff4757";
+                esValido = false;
+            } else {
+                errorCosto.style.display = "none";
+                inputCostoBase.style.borderColor = "#dbe1ee";
+            }
+
+            if(esValido) {
+                calcularTotal();
+                document.querySelector('.wizard-panel[data-step="4"]').classList.add('hidden');
+                document.querySelector('#successPanel').classList.remove('hidden');
+                eyebrow.textContent = 'COMPLETADO';
+                indicators.forEach(item => item.classList.add('done'));
+            }
+        });
+
+        document.querySelectorAll('[data-back]').forEach(button => {
+            button.addEventListener('click', () => {
+                if(currentStep === 2) {
+                    document.querySelector('#accountCreatedPanel').classList.add('hidden');
+                }
+                showStep(Number(button.dataset.back));
+            });
+        });
+
+        document.querySelector('#addInstrument').addEventListener('click', () => {
+            alert('Puedes registrar otro instrumento después.');
+        });
+
+        showStep(1);
+    </script>
+</body>
+</html>

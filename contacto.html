@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - We are Strings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .barra-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logotipo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            color: #6c5ce7;
+            text-decoration: none;
+        }
+
+        .icono-guitarra {
+            width: 30px;
+            height: auto;
+        }
+
+        .enlaces-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .enlaces-nav a {
+            text-decoration: none;
+            color: #666666;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .enlaces-nav a:hover {
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+
+        .acciones-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .input-buscar {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .input-buscar:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            box-shadow: 0 0 8px rgba(108, 92, 231, 0.25);
+        }
+
+        .boton-buscar {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .contenedor-principal {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .seccion-titulo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .seccion-titulo h1 {
+            font-size: 36px;
+            color: #5f4bb6;
+            margin-bottom: 10px;
+        }
+
+        .seccion-titulo p {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.5;
+        }
+
+        .tarjeta-formulario {
+            background-color: #fcfbff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.05);
+        }
+
+        .grupo-formulario {
+            margin-bottom: 20px;
+        }
+
+        .grupo-formulario label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #4b3eb2;
+            margin-bottom: 8px;
+        }
+
+        .grupo-formulario input, 
+        .grupo-formulario textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1c4e9;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .grupo-formulario input:focus, 
+        .grupo-formulario textarea:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            box-shadow: 0 0 8px rgba(108, 92, 231, 0.25);
+        }
+
+        .grupo-formulario textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .boton-enviar {
+            background-color: #6c5ce7;
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .boton-enviar:hover {
+            background-color: #5f4bb6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .pie-pagina {
+            background-color: #f9f8ff;
+            border-top: 1px solid #e5e7eb;
+            padding: 30px 80px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contenido-pie {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-desarrolladores h4 {
+            color: #5f4bb6;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .lista-desarrolladores {
+            padding-left: 18px;
+            color: #555555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .subtitulo-escuela {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #888888;
+            font-style: italic;
+        }
+
+        .contacto-pie {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .enlace-contacto, .enlace-instagram {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6c5ce7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .enlace-contacto:hover, .enlace-instagram:hover {
+            color: #5f4bb6;
+            text-decoration: underline;
+        }
+
+        .icono-social {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .cuerdas-derecha {
+            position: fixed;
+            bottom: -20px;
+            right: -20px;
+            width: 450px;
+            height: 450px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.35;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="barra-navegacion">
+        <a href="index.php" class="logotipo">
+            <img src="guitarraicon.png" alt="Logo" class="icono-guitarra">
+            <span class="texto-logo">We are Strings</span>
+        </a>
+        
+        <nav class="enlaces-nav">
+            <a href="index.php">Inicio</a>
+            <a href="productos.html">Productos</a>
+        </nav>
+
+        <div class="acciones-nav">
+            <form action="productos.html">
+                <input type="text" name="q" placeholder="Buscar..." class="input-buscar" required>
+                <button type="submit" class="boton-buscar">🔍</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+        <section class="seccion-titulo">
+            <h1>Envíanos un mensaje</h1>
+            <p>¿Tienes alguna duda, sugerencia o comentario para el equipo de We are Strings? Llena el siguiente formulario y nos pondremos en contacto contigo.</p>
+        </section>
+
+        <div class="tarjeta-formulario">
+            <form id="formContacto">
+                <div class="grupo-formulario">
+                    <label for="nombre">Tu Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Carlos Pérez" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="correo">Correo Electrónico:</label>
+                    <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="mensaje">Tu Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Escribe aquí tus comentarios o dudas..." required></textarea>
+                </div>
+
+                <button type="submit" class="boton-enviar">Enviar Mensaje</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenido-pie">
+            <div class="info-desarrolladores">
+                <h4>Desarrollado por:</h4>
+                <ol class="lista-desarrolladores">
+                    <li>Dylan May Cuapanteca</li>
+                    <li>Naydelin Yudiletd Romero Pérez</li>
+                    <li>Jesús Martín Zárate Muñoz</li>
+                </ol>
+                <p class="subtitulo-escuela">CBTis No. 3 — We are Strings</p>
+            </div>
+            
+            <div class="contacto-pie">
+                <a href="contacto.html" class="enlace-contacto">
+                    ✉️ contacto@wearestrings.com
+                </a>
+                <a href="https://instagram.com" target="_blank" class="enlace-instagram">
+                    <img src="instagram.png" alt="Instagram" class="icono-social" onerror="this.style.display='none'">
+                    📷 Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <svg class="cuerdas-derecha" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 420 L420 50" stroke="#8c7ae6" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="340" cy="130" r="12" stroke="#8c7ae6" stroke-width="3" fill="#ffffff"/>
+        <circle cx="340" cy="130" r="5" fill="#8c7ae6"/>
+        <path d="M100 420 L420 100" stroke="#a29bfe" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="355" cy="165" r="10" stroke="#a29bfe" stroke-width="2.5" fill="#ffffff"/>
+        <circle cx="355" cy="165" r="4" fill="#a29bfe"/>
+        <path d="M150 420 L420 150" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="370" cy="200" r="8" stroke="#6c5ce7" stroke-width="2" fill="#ffffff"/>
+        <circle cx="370" cy="200" r="3" fill="#6c5ce7"/>
+        <path d="M200 420 L420 200" stroke="#b2bec3" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="382" cy="238" r="6" stroke="#b2bec3" stroke-width="1.5" fill="#ffffff"/>
+        <circle cx="382" cy="238" r="2" fill="#b2bec3"/>
+    </svg>
+
+    <script>
+        const formulario = document.getElementById('formContacto');
+
+        formulario.addEventListener('submit', function(evento) {
+            evento.preventDefault();
+            const nombreUsuario = document.getElementById('nombre').value;
+            alert("¡Muchas gracias, " + nombreUsuario + "! Tu mensaje ha sido enviado con éxito a contacto@wearestrings.com. Nos pondremos en contacto pronto.");
+            formulario.reset();
+        });
+    </script>
+
+</body>
+</html>

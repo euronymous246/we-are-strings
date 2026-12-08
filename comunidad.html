@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidad - Somos Cuerdas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .barra-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logotipo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            color: #6c5ce7;
+            text-decoration: none;
+        }
+
+        .icono-guitarra {
+            width: 30px;
+            height: auto;
+        }
+
+        .enlaces-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .enlaces-nav a {
+            text-decoration: none;
+            color: #666666;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .enlaces-nav a.activo, 
+        .enlaces-nav a:hover {
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+
+        .acciones-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .input-buscar {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .input-buscar:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            box-shadow: 0 0 8px rgba(108, 92, 231, 0.25);
+        }
+
+        .boton-buscar {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .enlace-usuario {
+            width: 38px;
+            height: 38px;
+            background-color: #f3f0ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid #dbe1ee;
+        }
+
+        .enlace-usuario:hover {
+            background-color: #6c5ce7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+            border-color: #6c5ce7;
+        }
+
+        .enlace-usuario svg {
+            width: 20px;
+            height: 20px;
+            fill: #6c5ce7;
+            transition: fill 0.3s ease;
+        }
+
+        .enlace-usuario:hover svg {
+            fill: #ffffff;
+        }
+
+        .contenedor-principal {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .encabezado-seccion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .titulo-seccion h1 {
+            font-size: 36px;
+            color: #5f4bb6;
+            margin-bottom: 8px;
+        }
+
+        .titulo-seccion p {
+            color: #666666;
+            font-size: 15px;
+        }
+
+        .boton-volver {
+            background-color: #f3f0ff;
+            color: #6c5ce7;
+            border: 1px solid #dbe1ee;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .boton-volver:hover {
+            background-color: #6c5ce7;
+            color: #ffffff;
+        }
+
+        .subtitulo-bloque {
+            font-size: 20px;
+            color: #5f4bb6;
+            margin-bottom: 16px;
+        }
+
+        .grid-grupos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .tarjeta-grupo {
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .tarjeta-grupo:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.1);
+        }
+
+        .tarjeta-grupo h3 {
+            font-size: 15px;
+            color: #222222;
+            margin-bottom: 8px;
+        }
+
+        .tarjeta-grupo p {
+            font-size: 12px;
+            color: #777777;
+            line-height: 1.45;
+            margin-bottom: 14px;
+        }
+
+        .boton-unirse {
+            background-color: #f3f0ff;
+            color: #6c5ce7;
+            border: 1px solid #d8d2ff;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .boton-unirse.unido,
+        .boton-unirse:hover {
+            background-color: #6c5ce7;
+            color: #ffffff;
+            border-color: #6c5ce7;
+        }
+
+        .layout-comunidad {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .caja-formulario {
+            border: 1px solid #eaeaea;
+            border-radius: 14px;
+            padding: 24px;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+        }
+
+        .caja-formulario h2 {
+            font-size: 18px;
+            color: #5f4bb6;
+            margin-bottom: 14px;
+        }
+
+        .campo-form {
+            margin-bottom: 14px;
+        }
+
+        .campo-form label {
+            display: block;
+            font-size: 13px;
+            color: #444444;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .campo-form input,
+        .campo-form select,
+        .campo-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d8dce3;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #333333;
+        }
+
+        .campo-form input:focus,
+        .campo-form select:focus,
+        .campo-form textarea:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            box-shadow: 0 0 6px rgba(108, 92, 231, 0.2);
+        }
+
+        .campo-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .boton-publicar {
+            background-color: #6c5ce7;
+            color: #ffffff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .boton-publicar:hover {
+            background-color: #5f4bb6;
+        }
+
+        .lista-publicaciones {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .publicacion {
+            border: 1px solid #eaeaea;
+            border-radius: 14px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .encabezado-pub {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .autor-pub {
+            font-weight: bold;
+            font-size: 14px;
+            color: #222222;
+        }
+
+        .tag-instrumento {
+            background-color: #e6f7f2;
+            color: #00795f;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .texto-pub {
+            font-size: 13px;
+            color: #555555;
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .acciones-pub {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .boton-apoyo {
+            background-color: #f9f8ff;
+            border: 1px solid #e2dcff;
+            color: #5f4bb6;
+            padding: 6px 14px;
+            border-radius: 14px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .boton-apoyo:hover {
+            background-color: #6c5ce7;
+            color: #ffffff;
+        }
+
+        .pie-pagina {
+            background-color: #f9f8ff;
+            border-top: 1px solid #e5e7eb;
+            padding: 30px 80px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contenido-pie {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-desarrolladores h4 {
+            color: #5f4bb6;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .lista-desarrolladores {
+            padding-left: 18px;
+            color: #555555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .subtitulo-escuela {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #888888;
+            font-style: italic;
+        }
+
+        .contacto-pie {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .enlace-contacto, .enlace-instagram {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6c5ce7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .enlace-contacto:hover, .enlace-instagram:hover {
+            color: #5f4bb6;
+            text-decoration: underline;
+        }
+
+        .icono-social {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .cuerdas-derecha {
+            position: fixed;
+            bottom: -20px;
+            right: -20px;
+            width: 450px;
+            height: 450px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.35;
+        }
+    </style>
+</head>
+<body>
+    <header class="barra-navegacion">
+        <a href="index.php" class="logotipo">
+            <img src="guitarraicon.png" alt="Logo" class="icono-guitarra">
+            <span class="texto-logo">We are Strings</span>
+        </a>
+        
+        <nav class="enlaces-nav">
+            <a href="index.php">Inicio</a>
+            <a href="productos.php">Productos</a>
+        </nav>
+
+        <div class="acciones-nav">
+            <form action="productos.php" style="display: flex; align-items: center; gap: 8px;">
+                <input type="text" name="q" placeholder="Buscar..." class="input-buscar" required>
+                <button type="submit" class="boton-buscar">🔍</button>
+            </form>
+            
+            <a href="login.html?v=2" class="enlace-usuario" title="Iniciar sesión / Registro">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+        <div class="encabezado-seccion">
+            <div class="titulo-seccion">
+                <h1>Comunidad We are Strings</h1>
+                <p>Comparte, aprende y forma parte de la comunidad de músicos de cuerda.</p>
+            </div>
+            <a href="index.php" class="boton-volver">← Volver al inicio</a>
+        </div>
+
+        <h2 class="subtitulo-bloque">Salas y círculos musicales</h2>
+        <section class="grid-grupos">
+            <article class="tarjeta-grupo">
+                <h3>🎸 Guitarristas acústicos</h3>
+                <p>Intercambia acordes, arpegios y rutinas diarias de rasgueo.</p>
+                <button type="button" class="boton-unirse">Unirme al grupo</button>
+            </article>
+
+            <article class="tarjeta-grupo">
+                <h3>🎻 Violín y cuerda frotada</h3>
+                <p>Comparte estudios de arco, postura y recomendaciones de brea.</p>
+                <button type="button" class="boton-unirse">Unirme al grupo</button>
+            </article>
+
+            <article class="tarjeta-grupo">
+                <h3>🎶 Requinto, ukelele y más</h3>
+                <p>Espacio para instrumentos regionales, de pulso y colaboraciones.</p>
+                <button type="button" class="boton-unirse">Unirme al grupo</button>
+            </article>
+
+            <article class="tarjeta-grupo">
+                <h3>🌱 Primeros pasos</h3>
+                <p>Resuelve dudas básicas sin pena y celebra tus primeros avances.</p>
+                <button type="button" class="boton-unirse">Unirme al grupo</button>
+            </article>
+        </section>
+
+        <div class="layout-comunidad">
+            <section class="caja-formulario">
+                <h2>Comparte con la comunidad</h2>
+                <form id="formPublicacion">
+                    <div class="campo-form">
+                        <label for="nombreAutor">Tu nombre o apodo</label>
+                        <input type="text" id="nombreAutor" placeholder="Ej. Naydelin" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="instrumentoTag">Instrumento o tema</label>
+                        <select id="instrumentoTag">
+                            <option value="Guitarra">Guitarra</option>
+                            <option value="Violín">Violín</option>
+                            <option value="Ukelele / Requinto">Ukelele / Requinto</option>
+                            <option value="Aprendizaje y práctica">Aprendizaje y práctica</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="mensajePub">¿Qué quieres compartir o preguntar?</label>
+                        <textarea id="mensajePub" placeholder="Comparte un tip, busca compañero de ensayo o pide consejo..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="boton-publicar">Publicar en el muro</button>
+                </form>
+            </section>
+
+            <section class="lista-publicaciones" id="listaPublicaciones">
+                <article class="publicacion">
+                    <div class="encabezado-pub">
+                        <span class="autor-pub">Sofía M. · Hace 2 horas</span>
+                        <span class="tag-instrumento">Guitarra</span>
+                    </div>
+                    <p class="texto-pub">Hoy por fin logré cambiar de acorde de Fa mayor a Sol sin detener el ritmo. Practicar 15 minutos con metrónomo lento ayudó muchísimo.</p>
+                    <div class="acciones-pub">
+                        <button type="button" class="boton-apoyo" data-likes="8">👏 Apoyar (8)</button>
+                    </div>
+                </article>
+
+                <article class="publicacion">
+                    <div class="encabezado-pub">
+                        <span class="autor-pub">Diego R. · Ayer</span>
+                        <span class="tag-instrumento">Aprendizaje y práctica</span>
+                    </div>
+                    <p class="texto-pub">¿Alguien tiene una rutina sencilla para relajar la muñeca izquierda después de estudiar escalas? A veces siento tensión al terminar.</p>
+                    <div class="acciones-pub">
+                        <button type="button" class="boton-apoyo" data-likes="5">👏 Apoyar (5)</button>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <div class="contenido-pie">
+            <div class="info-desarrolladores">
+                <h4>Desarrollado por:</h4>
+                <ol class="lista-desarrolladores">
+                    <li>Dylan May Cuapanteca</li>
+                    <li>Naydelin Yudiletd Romero Pérez</li>
+                    <li>Jesús Martín Zárate Muñoz</li>
+                </ol>
+                <p class="subtitulo-escuela">CBTis No. 3 — We are Strings Somos Cuerdas</p>
+            </div>
+            
+            <div class="contacto-pie">
+                <a href="contacto.html" class="enlace-contacto">
+                    ✉️ contacto@wearestrings.com
+                </a>
+                <a href="https://www.instagram.com/wearestrings_?psln=MTg5cHRrMDgzMGFjNA==" target="_blank" class="enlace-instagram">
+                    <img src="instagram.png" alt="Instagram" class="icono-social" onerror="this.style.display='none'">
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <svg class="cuerdas-derecha" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 420 L420 50" stroke="#8c7ae6" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="340" cy="130" r="12" stroke="#8c7ae6" stroke-width="3" fill="#ffffff"/>
+        <circle cx="340" cy="130" r="5" fill="#8c7ae6"/>
+        <path d="M100 420 L420 100" stroke="#a29bfe" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="355" cy="165" r="10" stroke="#a29bfe" stroke-width="2.5" fill="#ffffff"/>
+        <circle cx="355" cy="165" r="4" fill="#a29bfe"/>
+        <path d="M150 420 L420 150" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="370" cy="200" r="8" stroke="#6c5ce7" stroke-width="2" fill="#ffffff"/>
+        <circle cx="370" cy="200" r="3" fill="#6c5ce7"/>
+        <path d="M200 420 L420 200" stroke="#b2bec3" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="382" cy="238" r="6" stroke="#b2bec3" stroke-width="1.5" fill="#ffffff"/>
+        <circle cx="382" cy="238" r="2" fill="#b2bec3"/>
+    </svg>
+
+    <script>
+        document.querySelectorAll('.boton-unirse').forEach(boton => {
+            boton.addEventListener('click', function() {
+                this.classList.toggle('unido');
+                this.textContent = this.classList.contains('unido') ? '✓ Unido' : 'Unirme al grupo';
+            });
+        });
+
+        function activarBotonApoyo(boton) {
+            boton.addEventListener('click', function() {
+                const actual = parseInt(this.getAttribute('data-likes'), 10) || 0;
+                const nuevoTotal = actual + 1;
+                this.setAttribute('data-likes', nuevoTotal);
+                this.textContent = `👏 Apoyar (${nuevoTotal})`;
+            });
+        }
+
+        document.querySelectorAll('.boton-apoyo').forEach(activarBotonApoyo);
+
+        const formPublicacion = document.getElementById('formPublicacion');
+        const listaPublicaciones = document.getElementById('listaPublicaciones');
+
+        formPublicacion.addEventListener('submit', function(evento) {
+            evento.preventDefault();
+
+            const autor = document.getElementById('nombreAutor').value.trim();
+            const tag = document.getElementById('instrumentoTag').value;
+            const mensaje = document.getElementById('mensajePub').value.trim();
+
+            if (!autor || !mensaje) return;
+
+            const nuevaPub = document.createElement('article');
+            nuevaPub.className = 'publicacion';
+
+            const encabezado = document.createElement('div');
+            encabezado.className = 'encabezado-pub';
+
+            const spanAutor = document.createElement('span');
+            spanAutor.className = 'autor-pub';
+            spanAutor.textContent = `${autor} · Ahora mismo`;
+
+            const spanTag = document.createElement('span');
+            spanTag.className = 'tag-instrumento';
+            spanTag.textContent = tag;
+
+            encabezado.appendChild(spanAutor);
+            encabezado.appendChild(spanTag);
+
+            const pTexto = document.createElement('p');
+            pTexto.className = 'texto-pub';
+            pTexto.textContent = mensaje;
+
+            const divAcciones = document.createElement('div');
+            divAcciones.className = 'acciones-pub';
+
+            const btnApoyo = document.createElement('button');
+            btnApoyo.type = 'button';
+            btnApoyo.className = 'boton-apoyo';
+            btnApoyo.setAttribute('data-likes', '1');
+            btnApoyo.textContent = '👏 Apoyar (1)';
+            activarBotonApoyo(btnApoyo);
+
+            divAcciones.appendChild(btnApoyo);
+            nuevaPub.appendChild(encabezado);
+            nuevaPub.appendChild(pTexto);
+            nuevaPub.appendChild(divAcciones);
+
+            listaPublicaciones.prepend(nuevaPub);
+            formPublicacion.reset();
+        });
+    </script>
+</body>
+</html>

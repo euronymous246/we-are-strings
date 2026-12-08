@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consejos y Guías - Somos Cuerdas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .barra-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logotipo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            color: #6c5ce7;
+            text-decoration: none;
+        }
+
+        .icono-guitarra {
+            width: 30px;
+            height: auto;
+        }
+
+        .enlaces-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .enlaces-nav a {
+            text-decoration: none;
+            color: #666666;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .enlaces-nav a.activo, 
+        .enlaces-nav a:hover {
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+
+        .acciones-nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .input-buscar {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .input-buscar:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            box-shadow: 0 0 8px rgba(108, 92, 231, 0.25);
+        }
+
+        .boton-buscar {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .enlace-usuario {
+            width: 38px;
+            height: 38px;
+            background-color: #f3f0ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid #dbe1ee;
+        }
+
+        .enlace-usuario:hover {
+            background-color: #6c5ce7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+            border-color: #6c5ce7;
+        }
+
+        .enlace-usuario svg {
+            width: 20px;
+            height: 20px;
+            fill: #6c5ce7;
+            transition: fill 0.3s ease;
+        }
+
+        .enlace-usuario:hover svg {
+            fill: #ffffff;
+        }
+
+        .contenedor-principal {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .encabezado-seccion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .titulo-seccion h1 {
+            font-size: 36px;
+            color: #5f4bb6;
+            margin-bottom: 8px;
+        }
+
+        .titulo-seccion p {
+            color: #666666;
+            font-size: 15px;
+        }
+
+        .boton-volver {
+            background-color: #f3f0ff;
+            color: #6c5ce7;
+            border: 1px solid #dbe1ee;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .boton-volver:hover {
+            background-color: #6c5ce7;
+            color: #ffffff;
+        }
+
+        .filtros-categoria {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .boton-filtro {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid #e5e7eb;
+            background-color: #ffffff;
+            color: #666666;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .boton-filtro.activo,
+        .boton-filtro:hover {
+            background-color: #6c5ce7;
+            color: #ffffff;
+            border-color: #6c5ce7;
+        }
+
+        .grid-guias {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .tarjeta-guia {
+            border: 1px solid #eaeaea;
+            border-radius: 14px;
+            padding: 24px;
+            background-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(5px);
+        }
+
+        .tarjeta-guia:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 26px rgba(108, 92, 231, 0.12);
+            border-color: #d8d2ff;
+        }
+
+        .etiqueta-categoria {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 14px;
+            width: fit-content;
+        }
+
+        .etiqueta-tutorial {
+            background-color: #f3f0ff;
+            color: #6c5ce7;
+        }
+
+        .etiqueta-tip {
+            background-color: #e6f7f2;
+            color: #00896b;
+        }
+
+        .etiqueta-recomendacion {
+            background-color: #fff3e6;
+            color: #d97706;
+        }
+
+        .tarjeta-guia h3 {
+            font-size: 17px;
+            color: #222222;
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+
+        .tarjeta-guia p {
+            font-size: 13px;
+            color: #666666;
+            line-height: 1.55;
+            margin-bottom: 20px;
+        }
+
+        .pie-tarjeta-guia {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid #f1f1f1;
+        }
+
+        .tiempo-lectura {
+            font-size: 12px;
+            color: #888888;
+        }
+
+        .boton-leer {
+            background-color: #6c5ce7;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .boton-leer:hover {
+            background-color: #5f4bb6;
+        }
+
+        .modal-guia {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: rgba(34, 29, 61, 0.5);
+            z-index: 100;
+        }
+
+        .modal-guia.visible {
+            display: flex;
+        }
+
+        .contenido-modal-guia {
+            width: min(100%, 560px);
+            padding: 32px;
+            background-color: #ffffff;
+            border: 1px solid #e6e0ff;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(48, 38, 105, 0.25);
+        }
+
+        .contenido-modal-guia h2 {
+            color: #5f4bb6;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .contenido-modal-guia p {
+            color: #555555;
+            font-size: 14px;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .lista-pasos {
+            padding-left: 20px;
+            margin-bottom: 24px;
+            color: #444444;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .boton-cerrar-guia {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 20px;
+            background-color: #6c5ce7;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .boton-cerrar-guia:hover {
+            background-color: #5f4bb6;
+        }
+
+        .pie-pagina {
+            background-color: #f9f8ff;
+            border-top: 1px solid #e5e7eb;
+            padding: 30px 80px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .contenido-pie {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-desarrolladores h4 {
+            color: #5f4bb6;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .lista-desarrolladores {
+            padding-left: 18px;
+            color: #555555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .subtitulo-escuela {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #888888;
+            font-style: italic;
+        }
+
+        .contacto-pie {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .enlace-contacto, .enlace-instagram {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6c5ce7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .enlace-contacto:hover, .enlace-instagram:hover {
+            color: #5f4bb6;
+            text-decoration: underline;
+        }
+
+        .icono-social {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .cuerdas-derecha {
+            position: fixed;
+            bottom: -20px;
+            right: -20px;
+            width: 450px;
+            height: 450px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.35;
+        }
+    </style>
+</head>
+<body>
+    <header class="barra-navegacion">
+        <a href="index.php" class="logotipo">
+            <img src="guitarraicon.png" alt="Logo" class="icono-guitarra">
+            <span class="texto-logo">We are Strings</span>
+        </a>
+        
+        <nav class="enlaces-nav">
+            <a href="index.php">Inicio</a>
+            <a href="productos.php">Productos</a>
+        </nav>
+
+        <div class="acciones-nav">
+            <form action="productos.php" style="display: flex; align-items: center; gap: 8px;">
+                <input type="text" name="q" placeholder="Buscar..." class="input-buscar" required>
+                <button type="submit" class="boton-buscar">🔍</button>
+            </form>
+            
+            <a href="login.html?v=2" class="enlace-usuario" title="Iniciar sesión / Registro">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+        <div class="encabezado-seccion">
+            <div class="titulo-seccion">
+                <h1>Consejos y Guías</h1>
+                <p>Tutoriales paso a paso, tips de mantenimiento y recomendaciones para músicos de cuerda.</p>
+            </div>
+            <a href="index.php" class="boton-volver">← Volver al inicio</a>
+        </div>
+
+        <div class="filtros-categoria">
+            <button type="button" class="boton-filtro activo" data-categoria="todos">Todos</button>
+            <button type="button" class="boton-filtro" data-categoria="tutorial">Tutoriales</button>
+            <button type="button" class="boton-filtro" data-categoria="tip">Tips de cuidado</button>
+            <button type="button" class="boton-filtro" data-categoria="recomendacion">Recomendaciones</button>
+        </div>
+
+        <section class="grid-guias">
+            <article class="tarjeta-guia" data-categoria="tutorial">
+                <div>
+                    <span class="etiqueta-categoria etiqueta-tutorial">Tutorial</span>
+                    <h3>Cómo cambiar las cuerdas de tu guitarra acústica</h3>
+                    <p>Aprende el orden correcto para retirar las cuerdas viejas, limpiar el diapasón y colocar el nuevo juego sin desafinaciones.</p>
+                </div>
+                <div class="pie-tarjeta-guia">
+                    <span class="tiempo-lectura">⏱ 5 min de lectura</span>
+                    <button type="button" class="boton-leer" data-guia="cuerdas">Leer guía</button>
+                </div>
+            </article>
+
+            <article class="tarjeta-guia" data-categoria="tip">
+                <div>
+                    <span class="etiqueta-categoria etiqueta-tip">Tip de cuidado</span>
+                    <h3>Hidratación del diapasón y limpieza diaria</h3>
+                    <p>Evita grietas en la madera y el óxido prematuro en tus cuerdas aplicando estos hábitos sencillos después de cada ensayo.</p>
+                </div>
+                <div class="pie-tarjeta-guia">
+                    <span class="tiempo-lectura">⏱ 3 min de lectura</span>
+                    <button type="button" class="boton-leer" data-guia="limpieza">Leer tip</button>
+                </div>
+            </article>
+
+            <article class="tarjeta-guia" data-categoria="recomendacion">
+                <div>
+                    <span class="etiqueta-categoria etiqueta-recomendacion">Recomendación</span>
+                    <h3>Calibres de cuerdas ideales según tu estilo musical</h3>
+                    <p>Descubre qué tensión y grosor te convienen más si tocas rasgueos suaves, fingerstyle, rock o requinto.</p>
+                </div>
+                <div class="pie-tarjeta-guia">
+                    <span class="tiempo-lectura">⏱ 4 min de lectura</span>
+                    <button type="button" class="boton-leer" data-guia="calibres">Ver tabla</button>
+                </div>
+            </article>
+
+            <article class="tarjeta-guia" data-categoria="tutorial">
+                <div>
+                    <span class="etiqueta-categoria etiqueta-tutorial">Tutorial</span>
+                    <h3>Afinación estándar y afinaciones alternativas básicas</h3>
+                    <p>Domina la afinación EADGBE de oído con armónicos y conoce cómo pasar a Drop D sin perder estabilidad en el mástil.</p>
+                </div>
+                <div class="pie-tarjeta-guia">
+                    <span class="tiempo-lectura">⏱ 6 min de lectura</span>
+                    <button type="button" class="boton-leer" data-guia="afinacion">Leer guía</button>
+                </div>
+            </article>
+
+            <article class="tarjeta-guia" data-categoria="tip">
+                <div>
+                    <span class="etiqueta-categoria etiqueta-tip">Tip de cuidado</span>
+                    <h3>Cómo guardar tu instrumento frente a cambios de clima</h3>
+                    <p>La humedad y el calor extremo deforman el brazo. Conoce la temperatura ideal y dónde colocar tu funda o estuche.</p>
+                </div>
+                <div class="pie-tarjeta-guia">
+                    <span class="tiempo-lectura">⏱ 3 min de lectura</span>
+                    <button type="button" class="boton-leer" data-guia="clima">Leer tip</button>
+                </div>
+            </article>
+
+            <article class="tarjeta-guia" data-categoria="recomendacion">
+                <div>
+                    <span class="etiqueta-categoria etiqueta-recomendacion">Recomendación</span>
+                    <h3>Kit básico de accesorios que todo músico debe llevar</h3>
+                    <p>Desde capotraste y plumillas de distintos grosores hasta paño de microfibra y afinador de pinza para emergencias en vivo.</p>
+                </div>
+                <div class="pie-tarjeta-guia">
+                    <span class="tiempo-lectura">⏱ 4 min de lectura</span>
+                    <button type="button" class="boton-leer" data-guia="kit">Ver lista</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <div class="modal-guia" id="modalGuia" role="dialog" aria-modal="true" aria-labelledby="tituloGuiaModal">
+        <div class="contenido-modal-guia">
+            <h2 id="tituloGuiaModal">Título de la guía</h2>
+            <p id="descripcionGuiaModal"></p>
+            <ol class="lista-pasos" id="pasosGuiaModal"></ol>
+            <button type="button" class="boton-cerrar-guia" id="cerrarGuiaModal">Cerrar guía</button>
+        </div>
+    </div>
+
+    <footer class="pie-pagina">
+        <div class="contenido-pie">
+            <div class="info-desarrolladores">
+                <h4>Desarrollado por:</h4>
+                <ol class="lista-desarrolladores">
+                    <li>Dylan May Cuapanteca</li>
+                    <li>Naydelin Yudiletd Romero Pérez</li>
+                    <li>Jesús Martín Zárate Muñoz</li>
+                </ol>
+                <p class="subtitulo-escuela">CBTis No. 3 — We are Strings Somos Cuerdas</p>
+            </div>
+            
+            <div class="contacto-pie">
+                <a href="contacto.html" class="enlace-contacto">
+                    ✉️ contacto@wearestrings.com
+                </a>
+                <a href="https://www.instagram.com/wearestrings_?psln=MTg5cHRrMDgzMGFjNA==" target="_blank" class="enlace-instagram">
+                    <img src="instagram.png" alt="Instagram" class="icono-social" onerror="this.style.display='none'">
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <svg class="cuerdas-derecha" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 420 L420 50" stroke="#8c7ae6" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="340" cy="130" r="12" stroke="#8c7ae6" stroke-width="3" fill="#ffffff"/>
+        <circle cx="340" cy="130" r="5" fill="#8c7ae6"/>
+        <path d="M100 420 L420 100" stroke="#a29bfe" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="355" cy="165" r="10" stroke="#a29bfe" stroke-width="2.5" fill="#ffffff"/>
+        <circle cx="355" cy="165" r="4" fill="#a29bfe"/>
+        <path d="M150 420 L420 150" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="370" cy="200" r="8" stroke="#6c5ce7" stroke-width="2" fill="#ffffff"/>
+        <circle cx="370" cy="200" r="3" fill="#6c5ce7"/>
+        <path d="M200 420 L420 200" stroke="#b2bec3" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="382" cy="238" r="6" stroke="#b2bec3" stroke-width="1.5" fill="#ffffff"/>
+        <circle cx="382" cy="238" r="2" fill="#b2bec3"/>
+    </svg>
+
+    <script>
+        const botonesFiltro = document.querySelectorAll('.boton-filtro');
+        const tarjetasGuia = document.querySelectorAll('.tarjeta-guia');
+
+        botonesFiltro.forEach(boton => {
+            boton.addEventListener('click', function() {
+                botonesFiltro.forEach(btn => btn.classList.remove('activo'));
+                this.classList.add('activo');
+
+                const categoriaSeleccionada = this.getAttribute('data-categoria');
+
+                tarjetasGuia.forEach(tarjeta => {
+                    const categoriaTarjeta = tarjeta.getAttribute('data-categoria');
+                    if (categoriaSeleccionada === 'todos' || categoriaSeleccionada === categoriaTarjeta) {
+                        tarjeta.style.display = 'flex';
+                    } else {
+                        tarjeta.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        const contenidoGuias = {
+            cuerdas: {
+                titulo: 'Cómo cambiar las cuerdas de tu guitarra acústica',
+                descripcion: 'Cambiar las cuerdas una por una mantiene la tensión del brazo equilibrada y facilita la afinación.',
+                pasos: [
+                    'Afloja la sexta cuerda con ayuda de un enrollador hasta retirarla del puente y la clavija.',
+                    'Aprovecha para limpiar el polvo acumulado en el traste con un paño seco de microfibra.',
+                    'Introduce la bolita de la cuerda nueva en el puente y asegura el pin presionando suavemente.',
+                    'Pasa el extremo por la clavija dejando 2 o 3 vueltas ordenadas hacia abajo y afina poco a poco.'
+                ]
+            },
+            limpieza: {
+                titulo: 'Hidratación del diapasón y limpieza diaria',
+                descripcion: 'El sudor y la grasa natural de los dedos desgastan las cuerdas y resecan la madera con el tiempo.',
+                pasos: [
+                    'Lávate y seca bien tus manos antes de comenzar a tocar.',
+                    'Al terminar, pasa un paño seco por encima y por debajo de cada cuerda.',
+                    'Cada 3 meses (al cambiar cuerdas), aplica 2 gotas de aceite de limón en diapasones de palo de rosa o ébano.'
+                ]
+            },
+            calibres: {
+                titulo: 'Calibres de cuerdas ideales según tu estilo musical',
+                descripcion: 'El calibre define qué tan blandas o duras se sienten las cuerdas al presionar los trastes.',
+                pasos: [
+                    'Extra Light (.010 - .047): Ideales para principiantes y solos suaves sin cansar los dedos.',
+                    'Light (.012 - .053): El estándar más equilibrado para guitarra acústica, rasgueo y arpegios.',
+                    'Medium (.013 - .056): Mayor volumen y cuerpo en graves, recomendado para rasgueos intensos.'
+                ]
+            },
+            afinacion: {
+                titulo: 'Afinación estándar y afinaciones alternativas básicas',
+                descripcion: 'Mantener tu instrumento afinado educa tu oído y evita tensiones innecesarias.',
+                pasos: [
+                    'Verifica de grave a aguda: Mi (E2), La (A2), Re (D3), Sol (G3), Si (B3) y Mi (E4).',
+                    'Siempre afina subiendo el tono (de grave hacia la nota exacta) para que el engranaje no se regrese.',
+                    'Para Drop D, únicamente baja la sexta cuerda de Mi (E) a Re (D) comparándola con la cuarta cuerda al aire.'
+                ]
+            },
+            clima: {
+                titulo: 'Cómo guardar tu instrumento frente a cambios de clima',
+                descripcion: 'Los instrumentos de cuerda son sensibles a la humedad relativa y los cambios bruscos de temperatura.',
+                pasos: [
+                    'Nunca dejes tu guitarra o violín dentro de un auto cerrado bajo el sol.',
+                    'Evita recargar el instrumento directamente contra paredes frías o cerca de ventanas.',
+                    'Guárdalo siempre en su funda acolchada o estuche rígido cuando no lo estés usando.'
+                ]
+            },
+            kit: {
+                titulo: 'Kit básico de accesorios que todo músico debe llevar',
+                descripcion: 'Tener tus herramientas listas te salva de cualquier imprevisto en ensayos o presentaciones.',
+                pasos: [
+                    'Juego de cuerdas de repuesto del calibre que usas habitualmente.',
+                    'Afinador digital de pinza, capotraste y plumillas de varios grosores (.60mm a 1.0mm).',
+                    'Paño de microfibra exclusivo para limpiar el cuerpo y las cuerdas.'
+                ]
+            }
+        };
+
+        const modalGuia = document.getElementById('modalGuia');
+        const tituloGuiaModal = document.getElementById('tituloGuiaModal');
+        const descripcionGuiaModal = document.getElementById('descripcionGuiaModal');
+        const pasosGuiaModal = document.getElementById('pasosGuiaModal');
+        const cerrarGuiaModal = document.getElementById('cerrarGuiaModal');
+
+        document.querySelectorAll('.boton-leer').forEach(boton => {
+            boton.addEventListener('click', function() {
+                const clave = this.getAttribute('data-guia');
+                const info = contenidoGuias[clave];
+                if (!info) return;
+
+                tituloGuiaModal.textContent = info.titulo;
+                descripcionGuiaModal.textContent = info.descripcion;
+                pasosGuiaModal.innerHTML = '';
+
+                info.pasos.forEach(paso => {
+                    const li = document.createElement('li');
+                    li.textContent = paso;
+                    pasosGuiaModal.appendChild(li);
+                });
+
+                modalGuia.classList.add('visible');
+                cerrarGuiaModal.focus();
+            });
+        });
+
+        function ocultarModalGuia() {
+            modalGuia.classList.remove('visible');
+        }
+
+        cerrarGuiaModal.addEventListener('click', ocultarModalGuia);
+        modalGuia.addEventListener('click', function(evento) {
+            if (evento.target === modalGuia) {
+                ocultarModalGuia();
+            }
+        });
+        document.addEventListener('keydown', function(evento) {
+            if (evento.key === 'Escape') {
+                ocultarModalGuia();
+            }
+        });
+    </script>
+</body>
+</html>
